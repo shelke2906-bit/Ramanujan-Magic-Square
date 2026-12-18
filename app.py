@@ -1,65 +1,204 @@
 
 import streamlit as st
+st.markdown("""
+<style>
+.stButton > button p {
+    color: black !important;
+    font-weight: bold !important;
+}
+</style>
+""", unsafe_allow_html=True)
 from datetime import date
 
 st.set_page_config(
     page_title="Ramanujan Magic Square",
-    page_icon="🔢"
+    page_icon="✨",
+    layout="centered"
 )
 
-st.title("Ramanujan Magic Square Generator")
-st.write("Enter your date of birth")
+st.markdown("""
+<style>
+.stApp {
+    background: radial-gradient(
+        ellipse at top, #203d65, #071426 75%
+    );
+    color: #f5d787;
+}
+[data-testid="stHeader"] {
+    background: transparent;
+}
+h1, h2, h3, p, label {
+    color: #f5d787 !important;
+}
+.stButton > button {
+    background: linear-gradient(90deg, #b8860b, #f5d787);
+    color: #071426;
+    font-weight: bold;
+    border: 1px solid gold;
+    border-radius: 12px;
+    width: 100%;
+    padding: 12px;
+}
+.royal-header {
+    text-align: center;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    padding: 8px 10px;
+    background: #0b1c35;
+}
+.magic-table {
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+    border-spacing: 6px;
+    border-collapse: separate;
+}
+.magic-table td {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    height: 65px;
+    width: 25%;
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+}
+.magic-sum {
+    text-align: center;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 28px;
+    color: #f5d787;
+    background: #0b1c35;
+}
+.royal-header {
+    padding: 5px !important;
+}
 
-day = int(st.number_input("Day", 1, 31, 29))
-month = int(st.number_input("Month", 1, 12, 6))
-year = int(st.number_input("Year", 1, 9999, 2005))
+.royal-header h1,
+.royal-header h2,
+.royal-header h3,
+.royal-header p {
+    margin: 0 !important;
+    padding: 3px !important;
+    line-height: 1.2 !important;
+}
 
-if st.button("Generate Magic Square"):
+.royal-header hr {
+    margin: 5px 0 !important;
+}
+
+.royal-header h1 {
+    font-size: 24px !important;
+}
+
+.royal-header h2 {
+    font-size: 22px !important;
+}
+
+.royal-header h3 {
+    font-size: 16px !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="royal-header">
+    <div style="font-size:35px;">∑ π ∞</div>
+    <h1 style="font-size:30px;">K.T.H.M. COLLEGE</h1>
+    <h3>DEPARTMENT OF MATHEMATICS</h3>
+    <hr style="border-color:#d4af37;">
+    <p>NATIONAL MATHEMATICS DAY</p>
+    <h2>Ramanujan Magic Square</h2>
+    <p>Discover the Magic Hidden in Your Birth Date</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.write("")
+st.subheader("Enter Your Date of Birth")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    day = st.number_input("Day", 1, 31, 22)
+
+with col2:
+    month = st.number_input("Month", 1, 12, 12)
+
+with col3:
+    year = st.number_input("Year", 1000, date.today().year, 2005)
+
+if st.button("Generate Magic Square", type="primary"):
 
     try:
         dob = date(year, month, day)
-    except ValueError as error:
-        st.error(str(error))
-        st.stop()
 
-    if dob > date.today():
-        st.error("Birth date cannot be in the future.")
-        st.stop()
+        if dob > date.today():
+            st.error("Please enter a valid birth date.")
 
-    a = day
-    b = month
-    c = year // 100
-    d = year % 100
+        else:
+            a = day
+            b = month
+            c = year // 100
+            d = year % 100
 
-    square = [
-        [a, b, c, d],
-        [d+1, c-1, b-3, a+3],
-        [b-2, a+2, d+2, c-2],
-        [c+1, d-1, a+1, b-1]
-    ]
+            square = [
+                [a, b, c, d],
+                [d+1, c-1, b-3, a+3],
+                [b-2, a+2, d+2, c-2],
+                [c+1, d-1, a+1, b-1]
+            ]
 
-    colors = [
-        ["red", "yellow", "yellow", "red"],
-        ["green", "blue", "blue", "green"],
-        ["green", "blue", "blue", "green"],
-        ["red", "yellow", "yellow", "red"]
-    ]
+            colors = [
+                ["#922B35", "#D4AF37", "#D4AF37", "#922B35"],
+                ["#176B4D", "#24549A", "#24549A", "#176B4D"],
+                ["#176B4D", "#24549A", "#24549A", "#176B4D"],
+                ["#922B35", "#D4AF37", "#D4AF37", "#922B35"]
+            ]
 
-    html = '<table style="width:100%; border-collapse:collapse; text-align:center;">'
+            st.subheader("Your Personal Magic Square")
 
-    for i in range(4):
-        html += "<tr>"
+            html = '<table class="magic-table">'
 
-        for j in range(4):
-            color = colors[i][j]
-            text = "black" if color == "yellow" else "white"
+            for i in range(4):
+                html += "<tr>"
 
-            html += f'<td style="background-color:{color}; color:{text}; border:2px solid black; padding:20px; font-size:25px;">{square[i][j]}</td>'
+                for j in range(4):
+                    bg = colors[i][j]
+                    fg = "#071426" if bg == "#D4AF37" else "#FFFFFF"
 
-        html += "</tr>"
+                    html += (
+                        f'<td style="background:{bg};color:{fg};">'
+                        f'{square[i][j]}</td>'
+                    )
 
-    html += "</table>"
+                html += "</tr>"
 
-    st.subheader("Your Magic Square")
-    st.markdown(html, unsafe_allow_html=True)
-    st.success(f"Magic Sum = {sum(square[0])}")
+            html += "</table>"
+
+            st.markdown(html, unsafe_allow_html=True)
+
+            magic_sum = a + b + c + d
+
+            st.markdown(
+                f'<div class="magic-sum">MAGIC SUM<br>'
+                f'<b>{magic_sum}</b></div>',
+                unsafe_allow_html=True
+            )
+
+            st.write(
+                "Every row, column and main diagonal "
+                "has the same sum!"
+            )
+
+    except ValueError:
+        st.error("Invalid date. Please try again.")
+
+st.markdown("""
+<hr style="border-color:#d4af37;">
+<div style="text-align:center;color:#f5d787;">
+    <p>Celebrating the Legacy of Srinivasa Ramanujan</p>
+    <p>Department of Mathematics</p>
+    <p>K.T.H.M. College, Nashik</p>
+</div>
+""", unsafe_allow_html=True)
