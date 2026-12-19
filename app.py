@@ -43,8 +43,41 @@ h1, h2, h3, p, label {
     text-align: center;
     border: 2px solid #d4af37;
     border-radius: 15px;
-    padding: 8px 10px;
-    background: #0b1c35;
+    padding: 14px !important;
+    background: #08182f;
+}
+.royal-header .credit-label {
+    color: #e9d7a3;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.royal-header .credit-name {
+    color: #ffffff;
+    font-size: clamp(15px, 3.5vw, 19px);
+    font-weight: 700;
+    line-height: 1.35;
+}
+.royal-header .event-banner {
+    background: transparent;
+    color: #f5d787;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 10px;
+}
+.event-banner .event-title {
+    font-size: clamp(20px, 5vw, 29px);
+    font-weight: 900;
+    color: #f5d787;
+    line-height: 1.2;
+}
+.event-banner .event-date {
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+.project-heading {
+    text-align: center;
+    margin: 14px 0 0;
 }
 .magic-table {
     width: 100%;
@@ -70,9 +103,6 @@ h1, h2, h3, p, label {
     font-size: 28px;
     color: #f5d787;
     background: #0b1c35;
-}
-.royal-header {
-    padding: 5px !important;
 }
 
 .royal-header h1,
@@ -104,11 +134,20 @@ h1, h2, h3, p, label {
 
 st.markdown("""
 <div class="royal-header">
-    <div style="font-size:35px;">∑ π ∞</div>
-    <h1 style="font-size:30px;">K.T.H.M. COLLEGE</h1>
+    <h1>K.T.H.M. COLLEGE</h1>
     <h3>DEPARTMENT OF MATHEMATICS</h3>
     <hr style="border-color:#d4af37;">
-    <p>NATIONAL MATHEMATICS DAY</p>
+    <div class="credit-label">Under the Guidance of</div>
+    <div class="credit-name">Prof. Dr. Anjali K. Shinde</div>
+    <div class="credit-label">Designed by</div>
+    <div class="credit-name">Atharv P. Shelke &amp; Nikhil S. Kamble</div>
+    <div class="event-banner">
+        <div class="event-title">NATIONAL MATHEMATICS DAY</div>
+        <div class="event-date">22 DECEMBER 2026</div>
+    </div>
+</div>
+<div class="project-heading">
+    <div style="font-size:35px;">∑ π ∞</div>
     <h2>Ramanujan Magic Square</h2>
     <p>Discover the Magic Hidden in Your Birth Date</p>
 </div>
