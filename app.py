@@ -95,7 +95,7 @@ if st.button("Generate Magic Square", type="primary", use_container_width=True):
             ]
 
 
-            st.markdown('<div class="prompt">Your personal magic square</div>', unsafe_allow_html=True)
+            st.markdown('<div class="prompt">Birthday Magic Square</div>', unsafe_allow_html=True)
             colors = ["#7139c9", "#bd2877", "#087170", "#a64a19"]
             rows = []
             for i, row in enumerate(square):
@@ -109,7 +109,7 @@ if st.button("Generate Magic Square", type="primary", use_container_width=True):
             magic_sum = a + b + c + d
             st.markdown(f'<div class="magic-sum">MAGIC SUM<br><b>{magic_sum}</b></div>',
                         unsafe_allow_html=True)
-            st.markdown('<div class="caption">Every row, column and both main diagonals add up to the same number.</div>',
+            st.markdown('<div class="caption">The numbers in each row, each column, each main diagonal and each group of four boxes of the same colour add up to the same number (the magic sum).</div>',
                         unsafe_allow_html=True)
     except ValueError:
         st.error("Invalid date. Please try again.")
